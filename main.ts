@@ -18,10 +18,11 @@ const inputName = fs
 const data = fs.readFileSync(path.join(inputDir, inputName));
 
 const counts: number[] = [];
+const length = data.length;
 let fields = 1;
 let insideQuotes = false;
 
-for (let i = 0; i < data.length; i++) {
+for (let i = 0; i < length; i++) {
   const byte = data[i];
   if (byte === 10) {
     // LF: the line ends, the next line starts outside quotes.
